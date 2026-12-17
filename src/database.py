@@ -21,12 +21,16 @@ def utc_now_iso() -> str:
 
 @contextmanager
 def get_connection(db_path: Path | str = DB_PATH) -> Iterator[sqlite3.Connection]:
-    """Yield a configured SQLite connection with WAL mode enabled."""
+    """Yield a configured SQLite connection, gracefully handling read-only/cloud mounts."""
     ensure_directories()
     conn = sqlite3.connect(str(db_path), timeout=30.0, check_same_thread=False)
     conn.row_factory = sqlite3.Row
     try:
-        conn.execute("PRAGMA journal_mode=WAL;")
+        try:
+            conn.execute("PRAGMA journal_mode=WAL;")
+        except sqlite3.OperationalError:
+            # Streamlit Cloud / network mounts may disallow WAL sidecar files
+            pass
         conn.execute("PRAGMA foreign_keys=ON;")
         yield conn
         conn.commit()
