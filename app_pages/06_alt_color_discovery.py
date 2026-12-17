@@ -55,7 +55,7 @@ if int(sel_id) in id_to_idx and emb.shape[0] == len(pids):
 
 ref_col, info_col = st.columns([1, 2.5])
 with ref_col:
-    thumb = get_square_thumbnail(ref_row.get("local_path"), size=(240, 240))
+    thumb = get_square_thumbnail(ref_row.get("local_path"), size=(240, 240), fallback_url=ref_row.get("link"))
     if thumb is not None:
         st.image(thumb, width="stretch", alt=str(ref_row["productDisplayName"]))
 with info_col:

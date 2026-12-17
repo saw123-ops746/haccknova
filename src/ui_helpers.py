@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from io import BytesIO
 from pathlib import Path
 from typing import Any
 from urllib.parse import quote_plus
@@ -10,10 +11,11 @@ from urllib.parse import quote_plus
 import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
+import requests
 import streamlit as st
 from PIL import Image, ImageOps
 
-from src.config import CLUSTER_MODEL_PATH, DB_PATH, RAW_DATA_PATH
+from src.config import CLUSTER_MODEL_PATH, DB_PATH, IMAGES_DIR, RAW_DATA_PATH
 from src.data_pipeline import validate_and_clean_dataset
 from src.database import load_catalog_df
 from src.embeddings_search import load_embedding_cache, load_or_build_faiss_index
@@ -157,19 +159,50 @@ def style_plotly_fig(fig: go.Figure, height: int = 380) -> go.Figure:
     return fig
 
 
-def get_square_thumbnail(local_path: str | None, size: tuple[int, int] = (260, 260)) -> Image.Image | None:
-    """Load a local product image padded cleanly to square aspect ratio."""
-    if not local_path:
-        return None
-    p = Path(str(local_path))
-    if not p.exists():
-        return None
+@st.cache_data(ttl="1h", max_entries=500, show_spinner=False)
+def _fetch_remote_image_bytes(url: str) -> bytes | None:
+    """Fetch and cache product image bytes from remote URL when local file is absent."""
     try:
-        with Image.open(p) as im:
-            rgb = im.convert("RGB")
-            return ImageOps.pad(rgb, size, color=(255, 255, 255))
+        resp = requests.get(url, timeout=6)
+        if resp.status_code == 200 and resp.content:
+            return resp.content
     except Exception:
-        return None
+        pass
+    return None
+
+
+def get_square_thumbnail(
+    local_path: str | None,
+    size: tuple[int, int] = (260, 260),
+    fallback_url: str | None = None,
+) -> Image.Image | None:
+    """Load a local product image (cross-platform) or fallback to its remote URL."""
+    candidates: list[Path] = []
+    if local_path:
+        p = Path(str(local_path))
+        candidates.append(p)
+        # Handle Windows-recorded paths when running on Linux/Streamlit Cloud
+        fname = str(local_path).replace("\\", "/").split("/")[-1]
+        if fname:
+            candidates.append(IMAGES_DIR / fname)
+
+    for cand in candidates:
+        if cand.exists() and cand.is_file():
+            try:
+                with Image.open(cand) as im:
+                    return ImageOps.pad(im.convert("RGB"), size, color=(255, 255, 255))
+            except Exception:
+                pass
+
+    if fallback_url and str(fallback_url).startswith(("http://", "https://")):
+        raw = _fetch_remote_image_bytes(str(fallback_url))
+        if raw:
+            try:
+                with Image.open(BytesIO(raw)) as im:
+                    return ImageOps.pad(im.convert("RGB"), size, color=(255, 255, 255))
+            except Exception:
+                pass
+    return None
 
 
 def render_color_swatches(colors: list[dict[str, Any]]) -> None:
@@ -219,7 +252,7 @@ def render_product_card(
     amazon_url, flipkart_url = build_marketplace_links(row)
 
     with st.container(border=True, height="stretch"):
-        thumb = get_square_thumbnail(local_path)
+        thumb = get_square_thumbnail(local_path, fallback_url=row.get("link"))
         if thumb is not None:
             st.image(thumb, width="stretch", alt=f"{name} ({colour} {article})")
         else:

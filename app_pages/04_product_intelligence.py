@@ -46,7 +46,7 @@ row = df[df["id"] == selected_id].iloc[0]
 
 col_img, col_info = st.columns([1, 2])
 with col_img:
-    thumb = get_square_thumbnail(row.get("local_path"), size=(380, 380))
+    thumb = get_square_thumbnail(row.get("local_path"), size=(380, 380), fallback_url=row.get("link"))
     if thumb is not None:
         st.image(thumb, width="stretch", alt=str(row["productDisplayName"]))
     else:

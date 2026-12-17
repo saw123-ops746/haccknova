@@ -60,7 +60,7 @@ with col_tool:
 
             c_img, c_pal = st.columns([1, 1.5])
             with c_img:
-                thumb = get_square_thumbnail(row["local_path"], size=(240, 240))
+                thumb = get_square_thumbnail(row["local_path"], size=(240, 240), fallback_url=row.get("link"))
                 if thumb is not None:
                     st.image(thumb, width="stretch", alt=str(row["productDisplayName"]))
             with c_pal:

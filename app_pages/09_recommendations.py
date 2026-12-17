@@ -105,7 +105,7 @@ assert anchor is not None
 # Product header + Trend Prediction
 col_a, col_b = st.columns([1, 2.6])
 with col_a:
-    thumb = get_square_thumbnail(anchor.get("local_path"), size=(220, 220))
+    thumb = get_square_thumbnail(anchor.get("local_path"), size=(220, 220), fallback_url=anchor.get("link"))
     if thumb is not None:
         st.image(thumb, width="stretch", alt=str(anchor["productDisplayName"]))
 with col_b:

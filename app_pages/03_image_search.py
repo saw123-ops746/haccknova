@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+
 import streamlit as st
 from PIL import Image
 
@@ -10,6 +12,7 @@ from src.color_engine import extract_dominant_colors
 from src.embeddings_search import image_to_image_search
 from src.ui_helpers import (
     get_catalog_cached,
+    get_square_thumbnail,
     get_vector_store_cached,
     render_color_swatches,
     render_product_card,
@@ -60,13 +63,17 @@ elif not valid_df.empty:
         key="img_search_sample_id",
     )
     sample_row = sample_opts[sample_opts["id"] == chosen_id].iloc[0]
-    try:
-        with Image.open(str(sample_row["local_path"])) as im:
-            query_img = im.convert("RGB")
+    query_img = get_square_thumbnail(
+        sample_row.get("local_path"),
+        size=(320, 320),
+        fallback_url=sample_row.get("link"),
+    )
+    if query_img is not None:
         source_label = f"Sample product #{chosen_id}: {sample_row['productDisplayName']}"
-        temp_color_palette = extract_dominant_colors(str(sample_row["local_path"]), n_colors=4)
-    except Exception as exc:
-        st.error(f"Failed to load sample image: {exc}")
+        if sample_row.get("local_path") and Path(str(sample_row["local_path"])).exists():
+            temp_color_palette = extract_dominant_colors(str(sample_row["local_path"]), n_colors=4)
+    else:
+        st.error("Failed to load sample image from local cache or remote URL.")
 
 if query_img is not None:
     left, right = st.columns([1, 2])
