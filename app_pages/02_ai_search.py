@@ -13,7 +13,7 @@ emb, pids, faiss_idx = get_vector_store_cached()
 st.caption("Search real catalog products using natural language descriptions encoded by local FashionCLIP.")
 
 if emb.shape[0] == 0:
-    st.warning("No FashionCLIP embeddings cached yet. Open **Model monitoring** to download images and build embeddings.")
+    st.warning("No FashionCLIP embeddings cached yet. Run `python run_pipeline.py` to generate embeddings.")
     st.stop()
 
 with st.form("ai_text_search_form"):

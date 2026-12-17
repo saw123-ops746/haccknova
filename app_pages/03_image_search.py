@@ -21,7 +21,7 @@ emb, pids, faiss_idx = get_vector_store_cached()
 st.caption("Upload an outfit or product image to find visually similar catalog items using FashionCLIP + FAISS.")
 
 if emb.shape[0] == 0:
-    st.warning("No FashionCLIP embeddings cached yet. Open **Model monitoring** to build the vector index.")
+    st.warning("No FashionCLIP embeddings cached yet. Run `python run_pipeline.py` to build the vector index.")
     st.stop()
 
 col_up, col_cfg = st.columns([2, 1])

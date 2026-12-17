@@ -6,10 +6,6 @@ venv/
 .env
 data/images/*.jpg
 data/images/*.png
-data/cache/*.npy
-data/cache/*.index
-data/cache/*.json
-data/style_weaver.db
 *.log
 .pytest_cache/
 .streamlit/secrets.toml

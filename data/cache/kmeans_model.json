@@ -1,0 +1,136 @@
+{
+  "n_clusters": 8,
+  "n_samples": 300,
+  "silhouette_score": 0.2867,
+  "inertia": 72.261,
+  "clusters": [
+    {
+      "cluster_id": 0,
+      "size": 39,
+      "label": "Cluster 0: Track Pants (Apparel)",
+      "top_masterCategory": "Apparel",
+      "top_articleType": "Track Pants",
+      "top_baseColour": "Black",
+      "representative_ids": [
+        17999,
+        4828,
+        4796,
+        3921,
+        2118,
+        1607
+      ]
+    },
+    {
+      "cluster_id": 1,
+      "size": 31,
+      "label": "Cluster 1: Sandals (Footwear)",
+      "top_masterCategory": "Footwear",
+      "top_articleType": "Sandals",
+      "top_baseColour": "Black",
+      "representative_ids": [
+        3504,
+        2224,
+        20796,
+        2227,
+        2211,
+        2215
+      ]
+    },
+    {
+      "cluster_id": 2,
+      "size": 34,
+      "label": "Cluster 2: Caps (Accessories)",
+      "top_masterCategory": "Accessories",
+      "top_articleType": "Caps",
+      "top_baseColour": "Black",
+      "representative_ids": [
+        7770,
+        3471,
+        18360,
+        2228,
+        3740,
+        7617
+      ]
+    },
+    {
+      "cluster_id": 3,
+      "size": 48,
+      "label": "Cluster 3: Casual Shoes (Footwear)",
+      "top_masterCategory": "Footwear",
+      "top_articleType": "Casual Shoes",
+      "top_baseColour": "Black",
+      "representative_ids": [
+        3239,
+        1789,
+        2965,
+        2966,
+        3230,
+        2509
+      ]
+    },
+    {
+      "cluster_id": 4,
+      "size": 47,
+      "label": "Cluster 4: Tshirts (Apparel)",
+      "top_masterCategory": "Apparel",
+      "top_articleType": "Tshirts",
+      "top_baseColour": "Pink",
+      "representative_ids": [
+        1978,
+        5791,
+        2915,
+        2940,
+        2937,
+        3852
+      ]
+    },
+    {
+      "cluster_id": 5,
+      "size": 28,
+      "label": "Cluster 5: Flip Flops (Footwear)",
+      "top_masterCategory": "Footwear",
+      "top_articleType": "Flip Flops",
+      "top_baseColour": "Black",
+      "representative_ids": [
+        6180,
+        2634,
+        6739,
+        5622,
+        2251,
+        21729
+      ]
+    },
+    {
+      "cluster_id": 6,
+      "size": 32,
+      "label": "Cluster 6: Backpacks (Accessories)",
+      "top_masterCategory": "Accessories",
+      "top_articleType": "Backpacks",
+      "top_baseColour": "Black",
+      "representative_ids": [
+        1565,
+        1930,
+        1936,
+        1794,
+        1795,
+        1933
+      ]
+    },
+    {
+      "cluster_id": 7,
+      "size": 41,
+      "label": "Cluster 7: Tshirts (Apparel)",
+      "top_masterCategory": "Apparel",
+      "top_articleType": "Tshirts",
+      "top_baseColour": "Black",
+      "representative_ids": [
+        1615,
+        2044,
+        4804,
+        1973,
+        2923,
+        1811
+      ]
+    }
+  ]
+}
