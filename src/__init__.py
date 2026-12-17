@@ -1,0 +1,1 @@
+"""STYLE WEAVER core package."""
